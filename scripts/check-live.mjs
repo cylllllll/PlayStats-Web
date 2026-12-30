@@ -38,3 +38,18 @@ for (const agent of ["Googlebot", "bingbot", "OAI-SearchBot"]) {
 console.log(
 	`Checked ${urls.length} public URLs and three crawler user agents on ${origin}`,
 );
+for (const asset of [
+	"/previews/TestFlight-84.webp",
+	"/previews/login-covers/cover-01-192.webp",
+	"/previews/screenshots/store/cn/iphone/home-360.webp",
+	"/assets/screenshots/store/cn/watch/home.jpg",
+]) {
+	const res = await fetch(new URL(asset, origin), {
+		signal: AbortSignal.timeout(15000),
+	});
+	assert(
+		res.ok && res.headers.get("content-type")?.startsWith("image/"),
+		asset,
+	);
+	await res.arrayBuffer();
+}

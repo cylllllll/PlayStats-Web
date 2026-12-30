@@ -97,4 +97,4 @@ Telegram 使用静态 HTML 内的 Open Graph 信息，不依赖 JavaScript。部
 
 运行 `pnpm check:live` 检查公开站点的规范网址、抓取指令和指南访问情况。脚本使用环境变量 NEXT_PUBLIC_SITE_URL，默认检查 https://playstats.pages.dev。模拟爬虫标识只能验证 HTTP 响应，实际索引情况请查看搜索平台报告。
 
-`pnpm sync:screenshots --watch-only` 仅同步 Apple Watch。构建和开发脚本会自动生成 WebP 预览图，原图用于打开大图和搜索索引。
+`pnpm sync:screenshots --watch-only` 仅同步 Apple Watch。同步截图后运行 `pnpm prepare:images` 并一起提交 `public/previews` 中的 WebP 预览图，原图用于打开大图和搜索索引。
