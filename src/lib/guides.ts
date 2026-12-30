@@ -1,9 +1,9 @@
 import { homePaths, type Language } from "./languages";
 
 export const labels = {
-	en: ["PlayStation guides", "Frequently asked questions", "Privacy policy"],
-	cn: ["PlayStation 使用指南", "常见问题", "隐私政策"],
-	tw: ["PlayStation 使用指南", "常見問題", "隱私權政策"],
+	en: ["PlayStation guides", "Privacy policy"],
+	cn: ["PlayStation 使用指南", "隐私政策"],
+	tw: ["PlayStation 使用指南", "隱私權政策"],
 };
 export const languages = Object.keys(homePaths) as Language[];
 export const guides: Array<{

@@ -133,7 +133,7 @@ export function Guide({ lang, feature }: { lang: Language; feature: string }) {
 						{{ en: "English", cn: "简体中文", tw: "繁體中文" }[l]}
 					</a>
 				))}
-				<a href={site.privacyPolicyUrl}>{labels[lang][2]}</a>
+				<a href={site.privacyPolicyUrl}>{labels[lang][1]}</a>
 			</footer>
 		</div>
 	);

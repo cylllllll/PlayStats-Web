@@ -7,12 +7,10 @@ import { FiArrowUpRight, FiGlobe } from "react-icons/fi";
 import { RiTelegram2Fill } from "react-icons/ri";
 import BrandMark from "@/components/BrandMark";
 import { site } from "@/config";
-import { guides, labels } from "@/lib/guides";
 import { homePaths } from "@/lib/languages";
 import { gallery } from "@/lib/screenshots";
 import { track } from "./analytics";
 import CoverWall from "./cover-wall";
-import { GuideLinks } from "./guide-links";
 import IconSelect from "./icon-select";
 import { useLanguage } from "./language";
 import ThemeSwitch from "./theme-switch";
@@ -235,16 +233,6 @@ export default function HomePage() {
 							</figure>
 						))}
 					</section>
-				</section>
-				<section className="guide faq">
-					<h2>{labels[language][1]}</h2>
-					{guides.map(({ slug, copy }) => (
-						<details key={slug}>
-							<summary>{copy[language][1]}</summary>
-							<p>{copy[language][2]}</p>
-						</details>
-					))}
-					<GuideLinks lang={language} />
 				</section>
 			</main>
 			<footer className="footer wrap">
