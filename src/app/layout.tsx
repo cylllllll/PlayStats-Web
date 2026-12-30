@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { site } from "@/config";
 import "./globals.css";
-import { LanguageProvider } from "./language";
+import { SiteHtml } from "./language";
 
 const smileySans = localFont({
 	src: "../../public/fonts/SmileySans-Oblique.woff2",
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
 		"iPhone",
 		"iPad",
 	],
-	alternates: { canonical: "/" },
+
 	manifest: "/manifest.json",
 	robots: {
 		index: true,
@@ -68,70 +68,6 @@ export const metadata: Metadata = {
 			type: "image/png",
 		},
 	},
-	openGraph: {
-		type: "website",
-		locale: "zh_CN",
-		alternateLocale: ["zh_TW", "en_US"],
-		url: site.url,
-		siteName: site.name,
-		title: site.titles.cn,
-		description: site.descriptions.cn,
-		images: [
-			{
-				url: site.shareImageUrl,
-				secureUrl: `${site.url}${site.shareImageUrl}`,
-				type: "image/jpeg",
-				width: 1200,
-				height: 630,
-				alt: "PlayStats — 游戏库、游玩时长、奖杯与消费",
-			},
-		],
-	},
-	twitter: {
-		card: "summary_large_image",
-		title: site.titles.cn,
-		description: site.descriptions.cn,
-		images: [
-			{
-				url: site.shareImageUrl,
-				alt: "PlayStats — 游戏库、游玩时长、奖杯与消费",
-			},
-		],
-	},
-};
-
-const structuredData = {
-	"@context": "https://schema.org",
-	"@graph": [
-		{
-			"@type": "WebSite",
-			"@id": `${site.url}/#website`,
-			url: `${site.url}/`,
-			name: site.name,
-			description: site.descriptions.cn,
-			inLanguage: ["zh-CN", "zh-TW", "en"],
-		},
-		{
-			"@type": "MobileApplication",
-			"@id": `${site.url}/#app`,
-			name: site.name,
-			url: `${site.url}/`,
-			description: site.descriptions.cn,
-			operatingSystem: "iOS, iPadOS",
-			applicationCategory: "UtilitiesApplication",
-			image: `${site.url}/assets/brand/logo.svg`,
-			screenshot: [
-				"01-insights.jpg",
-				"02-trophies.jpg",
-				"03-live-activity.jpg",
-				"04-share.jpg",
-			].map((file) => `${site.url}/assets/screenshots/${file}`),
-			downloadUrl: site.appStoreUrl,
-			installUrl: site.appStoreUrl,
-			sameAs: [site.appStoreUrl, site.telegramUrl],
-			inLanguage: ["zh-CN", "zh-TW", "en"],
-		},
-	],
 };
 export const viewport: Viewport = {
 	width: "device-width",
@@ -144,15 +80,8 @@ export default function RootLayout({
 	children: React.ReactNode;
 }) {
 	return (
-		<html lang="en" data-theme="dark" suppressHydrationWarning>
+		<SiteHtml>
 			<head>
-				<script
-					id="structured-data"
-					type="application/ld+json"
-					dangerouslySetInnerHTML={{
-						__html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
-					}}
-				/>
 				<script
 					dangerouslySetInnerHTML={{
 						__html: `(function(){var t='dark';try{var s=localStorage.getItem('playstats-theme');if(s==='light'||s==='dark'||s==='system')t=s}catch(e){}document.documentElement.dataset.theme=t==='system'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):t})();`,
@@ -160,8 +89,8 @@ export default function RootLayout({
 				/>
 			</head>
 			<body className={`${smileySans.variable} ${wenkaiTC.variable}`}>
-				<LanguageProvider>{children}</LanguageProvider>
+				{children}
 			</body>
-		</html>
+		</SiteHtml>
 	);
 }

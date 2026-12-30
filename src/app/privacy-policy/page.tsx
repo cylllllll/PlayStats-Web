@@ -5,6 +5,8 @@ import LegalDocument from "@/components/LegalDocument";
 import { site } from "@/config";
 
 export const metadata: Metadata = {
+	title: site.privacy.titles.en,
+	description: site.privacy.descriptions.en,
 	alternates: { canonical: site.privacyPolicyUrl },
 	openGraph: {
 		type: "website",

@@ -25,3 +25,5 @@ export function detectLanguage(preferences: readonly string[]): Language {
 	}
 	return "en";
 }
+
+export const homePaths = { en: "/", cn: "/zh-cn/", tw: "/zh-tw/" };

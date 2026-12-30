@@ -1,10 +1,9 @@
 "use client";
-
-import { usePathname } from "next/navigation";
-import { createContext, useContext, useEffect, useState } from "react";
-import { site } from "@/config";
+import { usePathname, useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
 import {
 	detectLanguage,
+	homePaths,
 	isLanguage,
 	type Language,
 	languageTags,
@@ -12,50 +11,62 @@ import {
 
 export type { Language } from "@/lib/languages";
 
-const LanguageContext = createContext<{
-	language: Language;
-	setLanguage: (language: Language) => void;
-}>({ language: "en", setLanguage: () => {} });
-export function LanguageProvider({ children }: { children: React.ReactNode }) {
-	const [language, updateLanguage] = useState<Language>("en");
-	const pathname = usePathname();
-	const privacy =
-		pathname === "/privacy-policy" || pathname === "/privacy-policy/";
+function routeLanguage(path: string): Language {
+	switch (path.replace(/\/$/, "")) {
+		case "/zh-cn":
+			return "cn";
+		case "/zh-tw":
+			return "tw";
+		default:
+			return "en";
+	}
+}
+
+export function SiteHtml({ children }: { children: React.ReactNode }) {
+	const path = usePathname();
+	const router = useRouter();
 	useEffect(() => {
+		if (path !== "/") return;
 		let saved: string | null = null;
 		try {
 			saved = localStorage.getItem("playstats-language");
 		} catch {}
-		updateLanguage(
-			isLanguage(saved)
-				? saved
-				: detectLanguage([...(navigator.languages ?? []), navigator.language]),
-		);
-	}, []);
+		const preferred = isLanguage(saved)
+			? saved
+			: detectLanguage([...(navigator.languages ?? []), navigator.language]);
+		if (preferred !== "en") router.replace(homePaths[preferred]);
+	}, [path, router]);
+	return (
+		<html
+			lang={languageTags[routeLanguage(path)]}
+			data-theme="dark"
+			suppressHydrationWarning
+		>
+			{children}
+		</html>
+	);
+}
+
+export function useLanguage() {
+	const path = usePathname();
+	const router = useRouter();
+	const [previous, setPrevious] = useState<Language>("en");
 	useEffect(() => {
-		document.documentElement.lang = languageTags[language];
-	}, [language]);
+		try {
+			const saved = localStorage.getItem("playstats-language");
+			if (isLanguage(saved)) setPrevious(saved);
+		} catch {}
+	}, []);
 	function setLanguage(value: Language) {
-		updateLanguage(value);
 		try {
 			localStorage.setItem("playstats-language", value);
 		} catch {}
+		router.push(homePaths[value]);
 	}
-	return (
-		<LanguageContext.Provider value={{ language, setLanguage }}>
-			<title>
-				{privacy ? site.privacy.titles[language] : site.titles[language]}
-			</title>
-			<meta
-				name="description"
-				content={
-					privacy
-						? site.privacy.descriptions[language]
-						: site.descriptions[language]
-				}
-			/>
-			{children}
-		</LanguageContext.Provider>
-	);
+	return {
+		language: path.startsWith("/privacy-policy")
+			? previous
+			: routeLanguage(path),
+		setLanguage,
+	};
 }
-export const useLanguage = () => useContext(LanguageContext);
