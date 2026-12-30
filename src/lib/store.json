@@ -10,7 +10,8 @@
 			"detail",
 			"share"
 		],
-		"ipad": ["home", "replay", "shelf", "platinum", "detail", "share"]
+		"ipad": ["home", "replay", "shelf", "platinum", "detail", "share"],
+		"watch": ["home", "detail", "summary"]
 	},
 	"cn": {
 		"iphone": [
@@ -23,7 +24,8 @@
 			"widgets",
 			"live-activity"
 		],
-		"ipad": ["home", "replay", "shelf", "platinum", "detail", "share"]
+		"ipad": ["home", "replay", "shelf", "platinum", "detail", "share"],
+		"watch": ["home", "detail", "summary"]
 	},
 	"tw": {
 		"iphone": [
@@ -36,6 +38,7 @@
 			"detail",
 			"share"
 		],
-		"ipad": ["home", "replay", "shelf", "platinum", "detail", "share"]
+		"ipad": ["home", "replay", "shelf", "platinum", "detail", "share"],
+		"watch": ["home", "detail", "summary"]
 	}
 }

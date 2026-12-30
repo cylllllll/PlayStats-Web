@@ -33,7 +33,7 @@ Workers 的默认域名与 Pages 的 `playstats.pages.dev` 不同。若正式站
 
 ```sh
 pnpm install --frozen-lockfile
-pnpm exec next build --webpack
+pnpm run build:webpack
 COPYFILE_DISABLE=1 tar -czf /tmp/playstats-web.tar.gz -C out .
 shasum -a 256 /tmp/playstats-web.tar.gz
 ```
@@ -89,6 +89,12 @@ Telegram 使用静态 HTML 内的 Open Graph 信息，不依赖 JavaScript。部
 
 ## App Store 截图和发布检查
 
-执行 `pnpm sync:screenshots` 可按美国、中国大陆和台湾地区商店的顺序刷新 iPhone 与 iPad 图片。检查 `src/lib/store.json`、图注和图片尺寸后，将清单与 `public/assets/screenshots/store/` 一起提交。遇到未知的截图名称时，同步会停止以避免图文错配。常规构建使用已提交的图片。
+执行 `pnpm sync:screenshots` 可按美国、中国大陆和台湾地区商店的顺序刷新 iPhone、iPad 和 Apple Watch 图片。检查 `src/lib/store.json`、图注和图片尺寸后，将清单与 `public/assets/screenshots/store/` 一起提交。遇到未知的截图名称时，同步会停止以避免图文错配。常规构建使用已提交的图片。
 
 `pnpm build` 导出后会自动运行 `node scripts/check-seo.mjs`，检查页面标题、规范网址、语言链接、结构化数据和截图文件。
+
+使用 Bing 网站管理员工具的 HTML 标签验证时，在构建环境的 `NEXT_PUBLIC_BING_SITE_VERIFICATION` 中填写 msvalidate.01 标签的 content 值。发布后在 Bing 完成验证并提交站点地图。
+
+运行 `pnpm check:live` 检查公开站点的规范网址、抓取指令和指南访问情况。脚本使用环境变量 NEXT_PUBLIC_SITE_URL，默认检查 https://playstats.pages.dev。模拟爬虫标识只能验证 HTTP 响应，实际索引情况请查看搜索平台报告。
+
+`pnpm sync:screenshots --watch-only` 仅同步 Apple Watch。构建和开发脚本会自动生成 WebP 预览图，原图用于打开大图和搜索索引。

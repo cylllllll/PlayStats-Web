@@ -10,6 +10,8 @@ export function GET() {
 
 > ${site.descriptions.en}
 
+PlayStats is an independent PlayStation companion developed by 崇远 叶. It is not affiliated with Sony Interactive Entertainment. Apple Watch shows the game library, session counts, playtime and trophy progress.
+
 ## Product information
 
 - [English](${site.url}/): PlayStation playtime, trophy calendar, PSN spending and app screenshots.
@@ -22,7 +24,7 @@ ${languages.flatMap((lang) => guides.map((g) => `- [${g.copy[lang][0]}](${site.u
 
 ## Download and privacy
 
-- [App Store](${site.appStoreUrl}): PlayStats for iPhone and iPad.
+- [App Store](${site.appStoreUrl}): PlayStats for iPhone, iPad and Apple Watch.
 - [Privacy Policy](${site.url}${site.privacyPolicyUrl}): ${site.privacy.descriptions.en}
 `,
 		{ headers: { "Content-Type": "text/plain; charset=utf-8" } },

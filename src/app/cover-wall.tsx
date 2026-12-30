@@ -180,6 +180,8 @@ export default function CoverWall() {
 										<img
 											key={cover}
 											src={`/assets/login-covers/cover-${String(cover).padStart(2, "0")}.jpg`}
+											srcSet={`/previews/login-covers/cover-${String(cover).padStart(2, "0")}-192.webp 192w, /previews/login-covers/cover-${String(cover).padStart(2, "0")}-384.webp 384w`}
+											sizes="(max-width: 900px) 28vw, 160px"
 											alt=""
 											width={384}
 											height={384}

@@ -5,6 +5,7 @@ import { guides, labels, languages } from "@/lib/guides";
 import { homePaths, type Language, languageTags } from "@/lib/languages";
 import { gallery } from "@/lib/screenshots";
 import { GuideLinks } from "./guide-links";
+import Screenshot from "./screenshot";
 import ThemeSwitch from "./theme-switch";
 
 export type Props = { params: Promise<{ feature: string }> };
@@ -69,6 +70,13 @@ export function Guide({ lang, feature }: { lang: Language; feature: string }) {
 		description: answer,
 		inLanguage: languageTags[lang],
 		url: site.url + path(lang, feature),
+		primaryImageOfPage: shot
+			? {
+					"@type": "ImageObject",
+					contentUrl: site.url + shot.file,
+					caption: shot.text.join(" — "),
+				}
+			: undefined,
 		about: { "@id": `${site.url}/#app` },
 		breadcrumb: {
 			"@type": "BreadcrumbList",
@@ -110,12 +118,7 @@ export function Guide({ lang, feature }: { lang: Language; feature: string }) {
 					</article>
 					{shot && (
 						<a className="screenshot-link" href={shot.file}>
-							<img
-								src={shot.file}
-								width={720}
-								height={1564}
-								alt={`PlayStats · ${shot.text.join(" — ")}`}
-							/>
+							<Screenshot shot={shot} guide />
 						</a>
 					)}
 				</div>

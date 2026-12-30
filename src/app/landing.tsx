@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { site } from "@/config";
 import { guides } from "@/lib/guides";
 import { homePaths, type Language, languageTags } from "@/lib/languages";
-import { screenshots } from "@/lib/screenshots";
+import { allShots, dimensions } from "@/lib/screenshots";
 import Home from "./home";
 
 export function homeMetadata(language: Language): Metadata {
@@ -81,10 +81,19 @@ export function Landing({ language }: { language: Language }) {
 				name: site.name,
 				url: `${site.url}/`,
 				description: site.descriptions[language],
-				operatingSystem: "iOS, iPadOS",
+				operatingSystem: ["iOS", "iPadOS", "watchOS"],
+				author: { "@type": "Person", name: "崇远 叶" },
+				availableOnDevice: ["iPhone", "iPad", "Apple Watch"],
 				applicationCategory: "UtilitiesApplication",
 				image: `${site.url}/assets/brand/logo.svg`,
-				screenshot: screenshots(language).map((file) => site.url + file),
+				screenshot: allShots(language).map(({ file, text, device }) => ({
+					"@type": "ImageObject",
+					contentUrl: site.url + file,
+					caption: text.join(" — "),
+					inLanguage: languageTags[language],
+					width: dimensions[device][0],
+					height: dimensions[device][1],
+				})),
 				downloadUrl: site.appStoreUrl,
 				installUrl: site.appStoreUrl,
 				sameAs: [site.appStoreUrl],

@@ -6,7 +6,7 @@ import Analytics from "./analytics";
 import { SiteHtml } from "./language";
 
 const smileySans = localFont({
-	src: "../../public/fonts/SmileySans-Oblique.woff2",
+	src: "../../public/fonts/PlayStatsDisplay-Regular.woff2",
 	variable: "--font-smiley-sans",
 	preload: false,
 	display: "swap",
@@ -23,6 +23,9 @@ export const metadata: Metadata = {
 	metadataBase: new URL(site.url),
 	verification: {
 		google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || undefined,
+		other: process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION
+			? { "msvalidate.01": process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION }
+			: undefined,
 	},
 	applicationName: site.name,
 	category: "technology",

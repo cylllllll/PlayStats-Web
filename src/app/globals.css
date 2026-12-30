@@ -214,7 +214,7 @@ html[lang="en"] h1 { letter-spacing: -2px; }
  top: 4px;
  bottom: 4px;
  left: 4px;
- width: calc((100% - 12px) / 2);
+ width: calc((100% - 16px) / 3);
  border: 1px solid transparent;
  border-radius: 999px;
  background: var(--accent);
@@ -223,6 +223,10 @@ html[lang="en"] h1 { letter-spacing: -2px; }
  pointer-events: none;
 }
 .device-switch:has(button:nth-of-type(2)[aria-pressed="true"])::after { transform: translateX(calc(100% + 4px)); }
+.device-switch:has(button:nth-of-type(3)[aria-pressed="true"])::after { transform: translateX(calc(200% + 8px)); }
+.gallery-toolbar .device-switch { width: min(100%, 326px); }
+.gallery-toolbar .device-switch button { min-width: 0; padding-inline: 2px; white-space: nowrap; }
+.screenshots-watch > figure { flex-basis: min(78%, 290px); }
 .device-switch button { position: relative; z-index: 1; flex: 1; border-radius: 999px; transition: color .2s, transform .2s; touch-action: manipulation; }
 .device-switch button[aria-pressed="true"] { background: transparent; color: #18190f; }
 .device-switch button:focus-visible { outline-offset: -3px; }

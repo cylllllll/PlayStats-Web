@@ -49,15 +49,41 @@ const captions: Record<string, Record<Language, [string, string]>> = {
 		tw: ["分享卡片", "把遊戲戰報分享給朋友。"],
 	},
 };
-export function gallery(lang: Language, device: "iphone" | "ipad") {
+export type Device = "iphone" | "ipad" | "watch";
+export const dimensions = {
+	iphone: [720, 1564],
+	ipad: [1200, 1600],
+	watch: [416, 496],
+};
+const watchCaptions: typeof captions = {
+	home: {
+		en: ["Watch library", "Browse your games on Apple Watch."],
+		cn: ["手表游戏库", "在 Apple Watch 上浏览游戏。"],
+		tw: ["手錶遊戲庫", "在 Apple Watch 上瀏覽遊戲。"],
+	},
+	detail: {
+		en: ["Game details", "Check playtime and session count on your wrist."],
+		cn: ["游戏详情", "抬腕查看游玩时长和次数。"],
+		tw: ["遊戲詳情", "抬腕查看遊玩時數與次數。"],
+	},
+	summary: {
+		en: ["Trophy summary", "See completion and trophies earned by tier."],
+		cn: ["奖杯概览", "查看完成率和各等级奖杯数量。"],
+		tw: ["獎盃概覽", "查看完成率與各等級獎盃數量。"],
+	},
+};
+export function gallery(lang: Language, device: Device) {
 	return store[lang][device].map((key) => ({
 		key,
 		file: `/assets/screenshots/store/${lang}/${device}/${key}.jpg`,
-		text: captions[key][lang],
+		device,
+		text: (device === "watch" ? watchCaptions : captions)[key][lang],
 	}));
 }
-export function screenshots(lang: Language) {
-	return [...gallery(lang, "iphone"), ...gallery(lang, "ipad")].map(
-		(s) => s.file,
-	);
+export function allShots(lang: Language) {
+	return [
+		...gallery(lang, "iphone"),
+		...gallery(lang, "ipad"),
+		...gallery(lang, "watch"),
+	];
 }

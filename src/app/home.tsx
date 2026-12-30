@@ -8,11 +8,12 @@ import { RiTelegram2Fill } from "react-icons/ri";
 import BrandMark from "@/components/BrandMark";
 import { site } from "@/config";
 import { homePaths } from "@/lib/languages";
-import { gallery } from "@/lib/screenshots";
+import { type Device, gallery } from "@/lib/screenshots";
 import { track } from "./analytics";
 import CoverWall from "./cover-wall";
 import IconSelect from "./icon-select";
 import { useLanguage } from "./language";
+import Screenshot from "./screenshot";
 import ThemeSwitch from "./theme-switch";
 
 const copy = {
@@ -80,10 +81,10 @@ const copy = {
 		preview: "View full screenshot (opens in a new tab)",
 	},
 };
-type Device = "iphone" | "ipad";
 const devices: { id: Device; label: string }[] = [
 	{ id: "iphone", label: "iPhone" },
 	{ id: "ipad", label: "iPad" },
+	{ id: "watch", label: "Apple Watch" },
 ];
 
 export default function HomePage() {
@@ -91,7 +92,7 @@ export default function HomePage() {
 	const [device, setDevice] = useState<Device>("iphone");
 	const t = copy[language];
 	const shots = gallery(language, device);
-	const dimensions = device === "iphone" ? [720, 1564] : [1200, 1600];
+
 	return (
 		<>
 			<header className="header wrap">
@@ -156,7 +157,7 @@ export default function HomePage() {
 							>
 								<img
 									className="store-icon"
-									src="/assets/TestFlight.png"
+									src="/previews/TestFlight-84.webp"
 									alt=""
 									width={28}
 									height={28}
@@ -168,7 +169,7 @@ export default function HomePage() {
 								<FiArrowUpRight className="arrow" aria-hidden="true" />
 							</a>
 						</div>
-						<p className="platforms">iPhone · iPad</p>
+						<p className="platforms">iPhone · iPad · Apple Watch</p>
 					</div>
 					<CoverWall />
 				</section>
@@ -212,14 +213,7 @@ export default function HomePage() {
 									rel="noopener noreferrer"
 									aria-label={`${shot.text[0]} — ${t.preview}`}
 								>
-									<img
-										src={shot.file}
-										alt={`PlayStats ${shot.text[0]} — ${shot.text[1]}`}
-										width={dimensions[0]}
-										height={dimensions[1]}
-										loading="lazy"
-										decoding="async"
-									/>
+									<Screenshot shot={shot} />
 								</a>
 								<figcaption>
 									<span className="number">

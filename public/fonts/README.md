@@ -19,3 +19,5 @@ After adding website text, regenerate the subset with Python fonttools 4.61.1 an
     python scripts/subset-traditional-font.py /path/to/LXGWWenKaiTC-Regular.ttf
 
 Use the versioned official source above and verify its SHA-256 before regeneration.
+
+PlayStatsDisplay-Regular.woff2 is a renamed subset of the bundled Smiley Sans under OFL.txt. The original font retains its upstream name. Run `python3 scripts/subset-site-font.py` after changing site copy, with fonttools and brotli installed. The subset preserves upstream glyph designs and licensing records.
