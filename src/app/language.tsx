@@ -12,10 +12,10 @@ import {
 export type { Language } from "@/lib/languages";
 
 function routeLanguage(path: string): Language {
-	switch (path.replace(/\/$/, "")) {
-		case "/zh-cn":
+	switch (path.split("/")[1]) {
+		case "zh-cn":
 			return "cn";
-		case "/zh-tw":
+		case "zh-tw":
 			return "tw";
 		default:
 			return "en";

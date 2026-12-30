@@ -1,4 +1,5 @@
 import { site } from "@/config";
+import { guides, languages } from "@/lib/guides";
 import { homePaths } from "@/lib/languages";
 
 export const dynamic = "force-static";
@@ -14,6 +15,10 @@ export function GET() {
 - [English](${site.url}/): PlayStation playtime, trophy calendar, PSN spending and app screenshots.
 - [简体中文](${site.url}${homePaths.cn}): ${site.descriptions.cn}
 - [繁體中文](${site.url}${homePaths.tw}): ${site.descriptions.tw}
+
+## Guides
+
+${languages.flatMap((lang) => guides.map((g) => `- [${g.copy[lang][0]}](${site.url}${homePaths[lang]}${g.slug}/)`)).join("\n")}
 
 ## Download and privacy
 

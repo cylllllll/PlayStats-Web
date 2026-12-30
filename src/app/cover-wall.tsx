@@ -176,15 +176,16 @@ export default function CoverWall() {
 						<div className="cover-track">
 							{[0, 1].map((repeat) => (
 								<div className="cover-group" key={repeat}>
-									{covers.map((cover, index) => (
+									{covers.map((cover) => (
 										<img
 											key={cover}
 											src={`/assets/login-covers/cover-${String(cover).padStart(2, "0")}.jpg`}
 											alt=""
 											width={384}
 											height={384}
-											loading={repeat === 0 && index < 3 ? "eager" : "lazy"}
+											loading="lazy"
 											decoding="async"
+											fetchPriority="low"
 											draggable={false}
 										/>
 									))}

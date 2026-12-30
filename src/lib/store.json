@@ -1,0 +1,41 @@
+{
+	"en": {
+		"iphone": [
+			"home",
+			"replay",
+			"shelf",
+			"widgets",
+			"live-activity",
+			"platinum",
+			"detail",
+			"share"
+		],
+		"ipad": ["home", "replay", "shelf", "platinum", "detail", "share"]
+	},
+	"cn": {
+		"iphone": [
+			"home",
+			"replay",
+			"share",
+			"platinum",
+			"detail",
+			"shelf",
+			"widgets",
+			"live-activity"
+		],
+		"ipad": ["home", "replay", "shelf", "platinum", "detail", "share"]
+	},
+	"tw": {
+		"iphone": [
+			"home",
+			"replay",
+			"shelf",
+			"widgets",
+			"live-activity",
+			"platinum",
+			"detail",
+			"share"
+		],
+		"ipad": ["home", "replay", "shelf", "platinum", "detail", "share"]
+	}
+}

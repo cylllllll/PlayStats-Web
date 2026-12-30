@@ -7,8 +7,12 @@ import { FiArrowUpRight, FiGlobe } from "react-icons/fi";
 import { RiTelegram2Fill } from "react-icons/ri";
 import BrandMark from "@/components/BrandMark";
 import { site } from "@/config";
+import { guides, labels } from "@/lib/guides";
 import { homePaths } from "@/lib/languages";
+import { gallery } from "@/lib/screenshots";
+import { track } from "./analytics";
 import CoverWall from "./cover-wall";
+import { GuideLinks } from "./guide-links";
 import IconSelect from "./icon-select";
 import { useLanguage } from "./language";
 import ThemeSwitch from "./theme-switch";
@@ -34,11 +38,6 @@ const copy = {
 		devices: "预览设备",
 		footer: "每一场游戏，都有你的记录。",
 		preview: "查看完整截图（新标签页）",
-		insights: ["游玩统计", "游玩时长与 PSN 消费，一目了然。"],
-		trophies: ["奖杯日历", "按日期回顾奖杯记录，收藏每一次达成。"],
-		live: ["实时活动", "在锁屏和灵动岛，查看正在游玩的游戏。"],
-		share: ["分享卡片", "把游玩时长与奖杯进度，变成值得分享的卡片。"],
-		details: ["游戏详情", "查看单款游戏的游玩时长与奖杯进度。"],
 	},
 	tw: {
 		home: "PlayStats 首頁",
@@ -53,11 +52,6 @@ const copy = {
 		devices: "預覽裝置",
 		footer: "每一場遊戲，都有你的記錄。",
 		preview: "查看完整截圖（新分頁）",
-		insights: ["遊玩統計", "遊玩時長與 PSN 消費，一目了然。"],
-		trophies: ["獎盃日曆", "按日期回顧獎盃記錄，收藏每一次達成。"],
-		live: ["即時動態", "在鎖定畫面和動態島，查看正在遊玩的遊戲。"],
-		share: ["分享卡片", "把遊玩時長與獎盃進度，變成值得分享的卡片。"],
-		details: ["遊戲詳情", "查看單款遊戲的遊玩時長與獎盃進度。"],
 		navigation: "導覽與語言",
 		language: "語言",
 		swipe: "左右滑動查看更多",
@@ -86,26 +80,6 @@ const copy = {
 		devices: "Preview device",
 		footer: "Every game. Your story, in stats.",
 		preview: "View full screenshot (opens in a new tab)",
-		insights: [
-			"Playtime Stats",
-			"Your playtime and PSN spending, all in one place.",
-		],
-		trophies: [
-			"Trophy Calendar",
-			"Look back at your trophy history, day by day.",
-		],
-		live: [
-			"Live Activities",
-			"See what you’re playing on the Lock Screen and Dynamic Island.",
-		],
-		share: [
-			"Share Cards",
-			"Turn your playtime and trophy progress into shareable memories.",
-		],
-		details: [
-			"Game Details",
-			"Explore playtime and trophy progress for each game.",
-		],
 	},
 };
 type Device = "iphone" | "ipad";
@@ -118,26 +92,8 @@ export default function HomePage() {
 	const { language, setLanguage } = useLanguage();
 	const [device, setDevice] = useState<Device>("iphone");
 	const t = copy[language];
-	const shots =
-		device === "iphone"
-			? [
-					{ file: "01-insights.jpg", text: t.insights },
-					{ file: "02-trophies.jpg", text: t.trophies },
-					{ file: "03-live-activity.jpg", text: t.live },
-					{ file: "04-share.jpg", text: t.share },
-				]
-			: [
-					{ file: "01-insights.jpg", text: t.insights },
-					{ file: "02-game-details.jpg", text: t.details },
-					{ file: "03-share.jpg", text: t.share },
-				];
-	// Traditional Chinese uses the English App screenshots.
-	const screenshotLanguage = language === "cn" ? "cn" : "en";
-	const directory =
-		device === "iphone"
-			? `/assets/screenshots/${screenshotLanguage === "en" ? "en/" : ""}`
-			: `/assets/screenshots/${device}/${screenshotLanguage}/`;
-	const dimensions = device === "iphone" ? [1284, 2778] : [2048, 2732];
+	const shots = gallery(language, device);
+	const dimensions = device === "iphone" ? [720, 1564] : [1200, 1600];
 	return (
 		<>
 			<header className="header wrap">
@@ -155,7 +111,10 @@ export default function HomePage() {
 							{ key: "tw", label: "繁體中文", lang: "zh-TW" },
 							{ key: "en", label: "English", lang: "en" },
 						]}
-						onChange={setLanguage}
+						onChange={(value) => {
+							track("language_switch", { language: value });
+							setLanguage(value);
+						}}
 					/>
 					<ThemeSwitch />
 				</nav>
@@ -250,21 +209,24 @@ export default function HomePage() {
 							<figure key={`${device}-${language}-${shot.file}`}>
 								<a
 									className="screenshot-link"
-									href={`${directory}${shot.file}`}
+									href={shot.file}
 									target="_blank"
 									rel="noopener noreferrer"
 									aria-label={`${shot.text[0]} — ${t.preview}`}
 								>
 									<img
-										src={`${directory}${shot.file}`}
+										src={shot.file}
 										alt={`PlayStats ${shot.text[0]} — ${shot.text[1]}`}
 										width={dimensions[0]}
 										height={dimensions[1]}
-										loading={index < 2 ? "eager" : "lazy"}
+										loading="lazy"
+										decoding="async"
 									/>
 								</a>
 								<figcaption>
-									<span className="number">0{index + 1}</span>
+									<span className="number">
+										{String(index + 1).padStart(2, "0")}
+									</span>
 									<div>
 										<h3>{shot.text[0]}</h3>
 										<p>{shot.text[1]}</p>
@@ -273,6 +235,16 @@ export default function HomePage() {
 							</figure>
 						))}
 					</section>
+				</section>
+				<section className="guide faq">
+					<h2>{labels[language][1]}</h2>
+					{guides.map(({ slug, copy }) => (
+						<details key={slug}>
+							<summary>{copy[language][1]}</summary>
+							<p>{copy[language][2]}</p>
+						</details>
+					))}
+					<GuideLinks lang={language} />
 				</section>
 			</main>
 			<footer className="footer wrap">

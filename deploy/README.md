@@ -78,3 +78,17 @@ Telegram 使用静态 HTML 内的 Open Graph 信息，不依赖 JavaScript。部
 支持简体中文、繁體中文和 English。首次访问按浏览器语言偏好列表选择首个支持的语言：`zh-Hans`、大陆与新加坡中文使用简中；`zh-Hant`、台湾、香港与澳门中文使用繁中；无法匹配时使用英语。明确的字形偏好优先于地区。手动选择保存在 `playstats-language` 中，后续访问优先采用；自动识别结果不写入存储。
 
 静态 HTML 默认使用英语，浏览器识别后同步更新页面内容、标题、描述和 `lang`。分享卡片仍使用既有中文预览。繁中页面的 iPhone 与 iPad 预览均使用英语版 App 截图，文案仍使用繁中。繁中使用本地加载的霞鹜文楷 TC 字体子集，简中和英语使用得意黑；字体来源、许可和子集更新方式见 `public/fonts/README.md`。
+
+## Google 搜索和点击统计
+
+构建前将正式站点地址写入 `NEXT_PUBLIC_SITE_URL`。使用 Google Search Console 的网址前缀资源时，将 HTML 验证标签的 content 值填入 `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`。部署后完成验证并提交 `/sitemap.xml`。网域资源需要 DNS 验证。
+
+如需启用 Google Analytics 4，将网站数据流的衡量 ID 填入 `NEXT_PUBLIC_GA_ID`，例如 `G-XXXXXXXXXX`。留空时不加载统计。配置后，网站仅在访客同意后加载 Google 标签。访客可在页底更改选择。启用前请核对隐私披露和 Google Analytics 数据保留设置。
+
+在 GA4 实时报告中检查 `app_store_click`、`testflight_click`、`telegram_click`、`screenshot_view` 和 `language_switch`。前两项统计外链点击，实际下载量请查看 App Store Connect。
+
+## App Store 截图和发布检查
+
+执行 `pnpm sync:screenshots` 可按美国、中国大陆和台湾地区商店的顺序刷新 iPhone 与 iPad 图片。检查 `src/lib/store.json`、图注和图片尺寸后，将清单与 `public/assets/screenshots/store/` 一起提交。遇到未知的截图名称时，同步会停止以避免图文错配。常规构建使用已提交的图片。
+
+`pnpm build` 导出后会自动运行 `node scripts/check-seo.mjs`，检查页面标题、规范网址、语言链接、结构化数据和截图文件。

@@ -21,10 +21,10 @@
 ## App 预览
 
 <p align="center">
-  <img src="public/assets/screenshots/01-insights.jpg" alt="PlayStats 游玩统计" width="23%" />
-  <img src="public/assets/screenshots/02-trophies.jpg" alt="PlayStats 奖杯日历" width="23%" />
-  <img src="public/assets/screenshots/03-live-activity.jpg" alt="PlayStats 实时活动" width="23%" />
-  <img src="public/assets/screenshots/04-share.jpg" alt="PlayStats 分享卡片" width="23%" />
+  <img src="public/assets/screenshots/store/cn/iphone/home.jpg" alt="PlayStats 游戏库" width="23%" />
+  <img src="public/assets/screenshots/store/cn/iphone/replay.jpg" alt="PlayStats 年度回顾" width="23%" />
+  <img src="public/assets/screenshots/store/cn/iphone/share.jpg" alt="PlayStats 分享卡片" width="23%" />
+  <img src="public/assets/screenshots/store/cn/iphone/platinum.jpg" alt="PlayStats 白金纪念票" width="23%" />
 </p>
 
 ## Your gaming story, in stats

@@ -1,24 +1,23 @@
 import type { MetadataRoute } from "next";
 import { site } from "@/config";
-import { homePaths, type Language } from "@/lib/languages";
+import { guides, languages } from "@/lib/guides";
+import { homePaths } from "@/lib/languages";
+import { screenshots } from "@/lib/screenshots";
 
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
 	return [
-		...(Object.keys(homePaths) as Language[]).map((language) => ({
+		...languages.flatMap((lang) =>
+			guides.map(({ slug }) => ({
+				url: `${site.url + homePaths[lang] + slug}/`,
+			})),
+		),
+		...languages.map((language) => ({
 			url: site.url + homePaths[language],
 			changeFrequency: "monthly" as const,
 			priority: 1,
-			images: [
-				"01-insights.jpg",
-				"02-trophies.jpg",
-				"03-live-activity.jpg",
-				"04-share.jpg",
-			].map(
-				(file) =>
-					`${site.url}/assets/screenshots/${language === "cn" ? "" : "en/"}${file}`,
-			),
+			images: screenshots(language).map((file) => site.url + file),
 		})),
 		{
 			url: `${site.url}${site.privacyPolicyUrl}`,

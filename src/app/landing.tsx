@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { site } from "@/config";
+import { guides } from "@/lib/guides";
 import { homePaths, type Language, languageTags } from "@/lib/languages";
+import { screenshots } from "@/lib/screenshots";
 import Home from "./home";
 
 export function homeMetadata(language: Language): Metadata {
@@ -73,7 +75,8 @@ export function Landing({ language }: { language: Language }) {
 				inLanguage: ["zh-CN", "zh-TW", "en"],
 			},
 			{
-				"@type": "MobileApplication",
+				"@type": ["MobileApplication", "SoftwareApplication"],
+				featureList: guides.map((g) => g.copy[language][0]),
 				"@id": `${site.url}/#app`,
 				name: site.name,
 				url: `${site.url}/`,
@@ -81,18 +84,10 @@ export function Landing({ language }: { language: Language }) {
 				operatingSystem: "iOS, iPadOS",
 				applicationCategory: "UtilitiesApplication",
 				image: `${site.url}/assets/brand/logo.svg`,
-				screenshot: [
-					"01-insights.jpg",
-					"02-trophies.jpg",
-					"03-live-activity.jpg",
-					"04-share.jpg",
-				].map(
-					(file) =>
-						`${site.url}/assets/screenshots/${language === "cn" ? "" : "en/"}${file}`,
-				),
+				screenshot: screenshots(language).map((file) => site.url + file),
 				downloadUrl: site.appStoreUrl,
 				installUrl: site.appStoreUrl,
-				sameAs: [site.appStoreUrl, site.telegramUrl],
+				sameAs: [site.appStoreUrl],
 				inLanguage: ["zh-CN", "zh-TW", "en"],
 			},
 		],

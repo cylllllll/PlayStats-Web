@@ -273,3 +273,30 @@ html[lang="en"] h1 { letter-spacing: -2px; }
  .hero-copy .download small { font-size: 9px; }
  .hero-copy .download strong { font-size: 18px; }
 }
+
+.guide { max-width: 960px; }
+.guide article { padding-block: clamp(40px,7vw,90px); max-width: 780px; }
+.guide article .number { color: var(--accent-text); font-size: 16px; }
+.guide article h1 { font-size: clamp(34px,5vw,58px); text-wrap: balance; }
+.guide p { font-size: 18px; line-height: 1.75; color: var(--body-text); margin: 20px 0; }
+.guide h2 { font-size: 26px; margin-bottom: 18px; }
+.guide-store { display: inline-block; background: var(--accent); color: #18190f; border-radius: 12px; padding: 14px 24px; margin-top: 10px; }
+.guide-links, .guide footer { display: flex; flex-wrap: wrap; gap: 12px 24px; }
+.guide-links { margin: 28px 0 52px; color: var(--body-text); }
+.guide-links a:hover, .guide summary:hover, .guide footer a:hover { color: var(--accent-text); }
+.faq { margin-inline: auto; }
+.faq details { border-bottom: 1px solid var(--border); }
+.faq summary { cursor: pointer; font-size: 18px; padding-block: 17px; }
+.faq summary::marker { color: var(--accent-text); }
+.faq p { margin-top: 0; font-size: 16px; }
+.metrics { text-align: center; font-size: 14px; padding: 14px; }
+.metrics div { position: fixed; bottom: 12px; inset-inline: 12px; margin: auto; z-index: 60; max-width: 600px; background: var(--surface); padding: 18px; border: 1px solid var(--border); border-radius: 16px; }
+.metrics button { padding: 10px 18px; border: 1px solid var(--border); border-radius: 10px; margin: 8px 6px 0; cursor: pointer; }
+.metrics a { text-decoration: underline; }
+.guide-content { display: flex; align-items: center; gap: 6%; margin-bottom: 36px; }
+.guide-content .screenshot-link { flex: 0 0 27%; max-width: 275px; margin-block: 32px; }
+@media (max-width: 720px) {
+ .guide-content { display: block; }
+ .guide-content article { padding-bottom: 0; }
+ .guide-content .screenshot-link { margin-inline: auto; }
+}

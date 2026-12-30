@@ -2,11 +2,13 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { site } from "@/config";
 import "./globals.css";
+import Analytics from "./analytics";
 import { SiteHtml } from "./language";
 
 const smileySans = localFont({
 	src: "../../public/fonts/SmileySans-Oblique.woff2",
 	variable: "--font-smiley-sans",
+	preload: false,
 	display: "swap",
 });
 
@@ -19,6 +21,9 @@ const wenkaiTC = localFont({
 
 export const metadata: Metadata = {
 	metadataBase: new URL(site.url),
+	verification: {
+		google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || undefined,
+	},
 	applicationName: site.name,
 	category: "technology",
 	keywords: [
@@ -90,6 +95,7 @@ export default function RootLayout({
 			</head>
 			<body className={`${smileySans.variable} ${wenkaiTC.variable}`}>
 				{children}
+				<Analytics />
 			</body>
 		</SiteHtml>
 	);
